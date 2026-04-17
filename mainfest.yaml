@@ -1,0 +1,20 @@
+app-id: io.github.lambdand.game-engine
+runtime: org.freedesktop.Platform
+runtime-version: "25.08"
+sdk: org.freedesktop.Sdk
+command: engine
+
+finish-args:
+  - --share=network
+  - --filesystem=home
+  - --device=all
+  - --socket=x11
+  - --share=ipc
+
+modules:
+  - name: engine
+    buildsystem: meson
+    
+    sources:
+      - type: dir
+        path: .
